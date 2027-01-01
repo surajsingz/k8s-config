@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-first-docker-image
+spec:
+  selector:
+    app: my-first-docker-image
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
