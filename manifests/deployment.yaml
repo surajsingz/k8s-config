@@ -1,20 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: my-first-docker-image
+  name: podinfo
   labels:
-    app: my-first-docker-image
+    app: podinfo
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: my-first-docker-image
+      app: podinfo
   template:
     metadata:
       labels:
-        app: my-first-docker-image
+        app: podinfo
     spec:
       containers:
-        - name: my-first-docker-image
-          image: surajsingz/my-first-docker-image:latest2
-          imagePullPolicy: Always
+        - name: podinfo
+          image: stefanprodan/podinfo:6.6.0
+          ports:
+            - containerPort: 9898
